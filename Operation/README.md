@@ -7,6 +7,7 @@
 - [DevSecOps](DevSecOps.md) — `DevSecOps.md`
 - [GitOps](GitOps.md) — `GitOps.md`
 - [Observabilidad](Observabilidad.md) — `Observabilidad.md`
+- [VictoriaMetrics](victoriametrics.md) — `victoriametrics.md`
 - [Backstage](Tools.md) — `Tools.md`
 - [Training DevOps](Training_DevOps.md) — `Training_DevOps.md`
 

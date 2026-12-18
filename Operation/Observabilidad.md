@@ -19,6 +19,12 @@ Prometheus is a systems monitoring and alerting toolkit that many consider being
 - Easily build queries using time-series functions found in its native PromQL
 - Generate and deliver threshold-based alerts through its Alertmanager 
 
+## VictoriaMetrics
+
+Base de datos de series temporales compatible con Prometheus, con productos para logs (VictoriaLogs) y trazas (VictoriaTraces).
+
+[Informacion de VictoriaMetrics](victoriametrics.md)
+
 # Revisiones
 
 Elastic Observability
