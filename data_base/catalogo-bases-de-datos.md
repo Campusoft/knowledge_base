@@ -11,6 +11,10 @@ Esta carpeta reúne apuntes y guías sobre motores de bases de datos, SQL, herra
 
 ### Por tecnología
 
+#### ClickHouse
+
+- [ClickHouse](clickhouse/clickhouse.md): base de datos columnar OLAP, conceptos, arquitectura, casos de uso y limitaciones.
+
 #### Elasticsearch
 
 - [Elasticsearch](elasticsearch/elasticsearch.md): conceptos y uso de Elasticsearch.

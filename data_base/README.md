@@ -10,6 +10,7 @@
 - [SQLite](SQLite.md) — `SQLite.md`
 
 ## Estructura interna
+- [clickhouse/](clickhouse/) — Subcarpeta `clickhouse` con material relacionado.
 - [elasticsearch/](elasticsearch/) — Subcarpeta `elasticsearch` con material relacionado.
 - [mysql/](mysql/) — Subcarpeta `mysql` con material relacionado.
 - [nosql/](nosql/) — Subcarpeta `nosql` con material relacionado.
