@@ -273,6 +273,8 @@ Los gateways gestionados suelen cobrar sin markup sobre el token, pero conviene 
 
 - [Vercel AI Gateway](vercel-ai-gateway.md): guía del servicio gestionado.
 - [LiteLLM](litellm.md): gateway open source autoalojado.
+- [ContextForge](contextforge.md): gateway y registro open source de IBM para servidores MCP, agentes A2A y APIs REST/gRPC.
+- [Plano](plano.md): proxy y data plane open source para agentes, con orquestación, Filter Chains y Signals.
 - [Cloudflare AI Gateway](../../cloud/Cloudflare/AI-Gateway.md): alternativa gestionada.
 - [OpenCode V2](../agentes-codigo/opencode-v2.md): agente de código con soporte de proveedores.
 - [Agentes IA remotos en VPS](../multi-agente/agentes-remotos/README.md): ejecución de agentes en servidores.
@@ -284,6 +286,7 @@ Los gateways gestionados suelen cobrar sin markup sobre el token, pero conviene 
 - Vercel AI Gateway: <https://vercel.com/docs/ai-gateway>
 - LiteLLM: <https://docs.litellm.ai/>
 - LiteLLM Gateway: <https://docs.litellm.ai/docs/simple_proxy>
+- ContextForge: <https://github.com/IBM/mcp-context-forge>
 - Cloudflare AI Gateway: <https://developers.cloudflare.com/ai-gateway/>
 - OpenRouter: <https://openrouter.ai/>
 - OpenTelemetry: <https://opentelemetry.io/>

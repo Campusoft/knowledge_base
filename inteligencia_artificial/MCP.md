@@ -34,3 +34,8 @@ https://context7.com/
 - Ayudar a un agente de programación a instalar, configurar e integrar una librería o framework.
 - Comparar enfoques de implementación utilizando la documentación oficial recuperada como contexto.
 - Reducir respuestas incorrectas o inventadas al proporcionar al modelo información específica de la tecnología consultada.
+
+
+## Ver también
+
+- [ContextForge (MCP Gateway)](ai-gateway/contextforge.md): gateway y registro que federa servidores MCP, A2A y APIs REST/gRPC.
