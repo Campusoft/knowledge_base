@@ -76,6 +76,10 @@ The Azure command-line interface (Azure CLI) is a set of commands used to create
 The Azure Command-Line Interface (CLI) is a cross-platform command-line tool to connect to Azure and execute administrative commands on Azure resources. It allows the execution of commands through a terminal using interactive command-line prompts or a script.
 
 
+# Microsoft Foundry
+
+Plataforma de Azure para construir agentes y aplicaciones de IA generativa (modelos, agentes, herramientas, gobierno). Antes Azure AI Foundry. Ver `microsoft-foundry.md`.
+
 # Observabilidad
 
 The first and most important rule of microservice logging is those logs should go to a single place.
