@@ -23,8 +23,9 @@
 - [Model Context Protocol (MCP)](MCP.md) — `MCP.md`
 - [Jupyter](notebooks.md) — `notebooks.md`
 - [OpenFang](openfang.md) — `openfang.md`
+- [Plano](ai-gateway/plano.md) — proxy y data plane nativo de IA para agentes: enrutamiento, orquestación, guardrails, señales y observabilidad.
 - [Phoenix y OpenTelemetry](observabilidad/phoenix-opentelemetry.md) - observabilidad y evaluación de aplicaciones de IA.
-- [RAG  (Retrieval-Augmented Generation)](RAG.md) — `RAG.md`
+- [RAG](RAG/README.md) — índice de fundamentos y arquitecturas RAG.
 - [Reglas heurísticas](sistema.recomendaciones.md) — `sistema.recomendaciones.md`
 - [Superpowers](Skill.md) — `Skill.md`
 - [Varios](varios.md) — `varios.md`
