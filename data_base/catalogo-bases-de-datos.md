@@ -81,6 +81,7 @@ Esta carpeta reúne apuntes y guías sobre motores de bases de datos, SQL, herra
 - [Cassandra](nosql/Cassandra.md)
 - [Cosmos DB](nosql/cosmos_db.md)
 - [MongoDB](nosql/mongodb.md)
+- [NamiDB](nosql/namidb.md)
 - [Redis](nosql/redis.md)
 
 ## Mantenimiento
