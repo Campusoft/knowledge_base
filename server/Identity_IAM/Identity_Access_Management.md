@@ -116,6 +116,13 @@ Las siguientes fichas describen opciones autogestionadas o desplegables en infra
 - [midPoint](midPoint.md): gobierno y administración de identidades, aprovisionamiento y cumplimiento.
 - [FreeIPA](FreeIPA.md): identidad, autenticación y políticas centralizadas para entornos Linux/Unix.
 
+## Servicios de identidad cloud
+
+Fuera de esta carpeta se documentan servicios de identidad exclusivamente cloud:
+
+- [Amazon Cognito](../../cloud/amazon/AWS_Cognito.md): CIAM de AWS con user pools, identity pools, federación y M2M.
+- [Azure AD (histórico)](../../cloud/azure/Azure_AD.md): nombre anterior de Microsoft Entra ID. Ver [Microsoft Entra ID](Microsoft-Entra-ID.md).
+
 ## Fuentes de referencia
 
 - [NIST Digital Identity Guidelines](https://pages.nist.gov/800-63-4/)
