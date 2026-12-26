@@ -20,6 +20,7 @@ Fuentes:
 | APIs de inferencia | `Converse` / `ConverseStream` (API unificada entre modelos), `InvokeModel` / `InvokeModelWithResponseStream` (formato nativo del proveedor), endpoints compatibles con OpenAI según modelo |
 | Knowledge Bases | RAG gestionado: ingesta desde S3, SharePoint, Confluence, etc., embeddings, almacén vectorial, reranking, recuperación (`Retrieve`, `RetrieveAndGenerate`) |
 | Agents / AgentCore | Agentes que planifican y llaman herramientas (action groups, Lambda, MCP). AgentCore aporta runtime, gateway, memoria y observabilidad para agentes |
+| Claude Managed Agents (preview) | Agente Claude autónomo con sesiones de larga duración, herramientas que corren en tu cuenta (AgentCore Runtime o máquina propia) y MCP vía AgentCore Gateway. Ver subsección más abajo |
 | Guardrails | Filtros de contenido, temas denegados, filtros de palabras, datos sensibles (PII), contextual grounding, protección contra prompt attack. Aplicables a cualquier modelo, incluso fuera de Bedrock con `ApplyGuardrail` |
 | Personalización | Fine-tuning, continued pre-training, reinforcement fine-tuning (según modelo), distillation, Custom Model Import |
 | Prompt management | Prompt Manager, optimización de prompts, Intelligent Prompt Routing, prompt caching |
@@ -44,6 +45,55 @@ Perfiles de inferencia que enrutan la solicitud a varias regiones para ganar cap
 - **Global**: cualquier región comercial. Es la tarifa base.
 - **Geo** (US, EU, APAC, etc.): se queda dentro de un área geográfica. Cuesta aproximadamente **10 % más** que Global en los modelos Claude revisados.
 - **In-region**: solo la región del endpoint, para residencia de datos estricta.
+
+### Claude Managed Agents (preview)
+
+Servicio de Anthropic disponible en Bedrock que ejecuta Claude como agente autónomo para tareas largas de varios pasos (investigar un repositorio, procesar documentos, generar archivos). No hay que programar el bucle del agente ni la ejecución de herramientas. En Bedrock está en **preview** (beta en la API de Anthropic) y se rige por los términos de servicios beta de AWS.
+
+Fuentes:
+- AWS: https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock.html
+- Limitaciones del preview: https://docs.aws.amazon.com/bedrock/latest/userguide/claude-managed-agents-bedrock-limitations.html
+- Anthropic: https://platform.claude.com/docs/en/managed-agents/overview y https://platform.claude.com/docs/en/managed-agents/amazon-bedrock
+
+**Conceptos**
+
+| Concepto | Qué es |
+|---|---|
+| Agent | Definición versionada: modelo, prompt de sistema, herramientas, skills, servidores MCP y el rol IAM con el que corren sus sesiones |
+| Environment | Dónde corren las herramientas: un sandbox de **AgentCore Runtime** en tu cuenta (un contenedor por sesión) o un sandbox **self-hosted** en una máquina propia. No hay API de entornos: la sesión indica el ARN del runtime |
+| Session | Conversación con estado entre un agente y un entorno. Corre con el rol IAM del agente |
+| Events | Mensajes que se envían a la sesión (`user.message`, `user.interrupt`) y lo que ella reporta (mensajes, llamadas a herramientas, cambios de estado). Se listan o se reciben en streaming |
+| Memory stores | Memoria que los agentes leen y escriben, y que la aplicación también puede manejar |
+| Project | Proyecto de Bedrock al que pertenecen agentes y sesiones. Se indica en el header `anthropic-workspace-id` (por defecto, `default`) |
+
+**Dónde corre cada parte**
+
+| Parte | Dónde |
+|---|---|
+| API, bucle del agente, historial de sesión e inferencia | Amazon Bedrock (operado por AWS) |
+| Herramientas `bash` y de archivos | Tu cuenta: AgentCore Runtime o máquina propia. A Bedrock solo vuelven los resultados |
+| Herramientas MCP | Tu AgentCore Gateway, con los permisos del rol de sesión (`bedrock-agentcore:InvokeGateway`) |
+| Herramientas personalizadas y skills | Tu aplicación y tu entorno (imagen o almacenamiento montado) |
+
+**Acceso**
+- Endpoint por región: `https://bedrock.<región>.amazonaws.com/anthropic/v1`, con headers `anthropic-version: 2023-06-01` y `anthropic-beta: managed-agents-2026-04-01`.
+- Solicitudes firmadas con SigV4 y credenciales de **rol IAM**. No se usa API key de Anthropic. Usuarios IAM o root reciben HTTP 403.
+- Los SDK de Anthropic (`AnthropicBedrock`) firman por ti. El modelo se indica con el ID del perfil de inferencia (por ejemplo `us.anthropic.claude-sonnet-5-5`), no con el nombre corto.
+- Regiones: us-east-1, us-east-2, us-west-2, ca-central-1, sa-east-1, eu-central-1, eu-west-1, eu-west-2, eu-north-1, ap-south-1, ap-northeast-2, ap-southeast-1, ap-southeast-2, ap-northeast-1.
+
+**Cuándo usarlo**: tareas largas con muchas llamadas a herramientas, herramientas y datos que deben quedarse en tu cuenta AWS, sesiones con estado, ejecuciones programadas con EventBridge Scheduler. Si se necesita control fino del bucle, usar la API `Converse` o Bedrock Agents/AgentCore.
+
+**Precio (preview)**: sin cargo adicional por el servicio. Se paga el uso de modelos Claude a tarifa Bedrock, AgentCore Runtime por el tiempo de sesión, y S3, ECR (imagen del tool runner) y CloudWatch Logs. Las llamadas con política de permisos `auto` también consumen tokens, porque Claude revisa cada llamada. El precio puede cambiar en la disponibilidad general.
+
+**Limitaciones del preview**
+- Es preview: la API, los nombres de acciones IAM y los endpoints pueden cambiar. No hay derechos de auditoría para el cliente hasta la disponibilidad general.
+- El `bash` corre con el usuario del sistema operativo del tool runner, sin sandbox adicional. Puede leer sus archivos, usar su red y sus credenciales. Hay que limitar el rol y la red del runtime.
+- Respecto a la API de Anthropic no están: API de entornos, vaults, presupuestos de sesión, API de archivos, herramientas `web_search` y `web_fetch` (usar Web Search Tool vía AgentCore Gateway), servidores MCP por URL (solo vía AgentCore Gateway), API de skills, recursos de sesión de archivos y repositorios GitHub, scheduled deployments (usar EventBridge Scheduler), outcomes y webhooks.
+- Sin aislamiento entre usuarios dentro de un proyecto. Los permisos IAM sobre el proyecto deciden quién ve agentes, sesiones y memoria. El almacenamiento montado en un runtime es visible para todas sus sesiones.
+- Los creates no son idempotentes: antes de reintentar hay que listar para ver si ya se creó.
+- Las transcripciones, eventos y memorias se conservan hasta que se eliminen. Borrar una sesión no borra los archivos que el agente escribió en S3, repositorios o máquinas propias.
+- Identidad de usuario final (JWT, on-behalf-of) solo en preview privado. La sesión actúa con el rol de sesión.
+- En la API de Anthropic el servicio no es apto para Zero Data Retention ni HIPAA. No se confirmó la regla equivalente para Bedrock. Verificar antes de usar datos regulados.
 
 ---
 
