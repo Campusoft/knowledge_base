@@ -14,6 +14,7 @@
 - [Serverless Functions (FaaS)](Serverless.md) — `Serverless.md`
 - [SSH](SSH.md) — `SSH.md`
 - [Storage](storage.md) — `storage.md`
+- [Terraform CLI en Windows](otros/terraform-cli-windows.md) — Instalación manual o con Chocolatey, validación y uso de una unidad distinta de C:.
 
 ## Estructura interna
 - [amazon/](amazon/) — Subcarpeta `amazon` con material relacionado.
