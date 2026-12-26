@@ -102,7 +102,7 @@ Datos estructurados: tablas, gráficos, documentos.
 RAG, que significa Retrieval-Augmented Generation (Generación Aumentada con Recuperación), es una técnica en inteligencia artificial que combina modelos de generación de texto (como los modelos de lenguaje) con sistemas de recuperación de información. Este enfoque permite que un modelo de lenguaje genere respuestas informadas y precisas utilizando fuentes de información externas.
 
 
-[Detalles](RAG.md)
+[Detalles](RAG/README.md)
 
 
 
