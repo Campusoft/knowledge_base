@@ -1,10 +1,11 @@
-﻿# data
+# data
 
 Índice y estructura interna de la carpeta `data`.
 
 ## Documentos y archivos
 - [Apache Airflow](Airflow.md) — `Airflow.md`
 - [Delta Lake](almacenamiento.md) — `almacenamiento.md`
+- [DuckDB para analítica de datos](duckdb.md) — `duckdb.md`
 - [Apache SeaTunnel: guÃ­a operativa](apache-sea-tunnel.md) — `apache-sea-tunnel.md`
 - [batch scheduling](batch-scheduling.md) — `batch-scheduling.md`
 - [Change Data Capture (CDC)](change_data_capture.md) — `change_data_capture.md`
@@ -19,3 +20,4 @@
 
 ## Mantenimiento
 Al agregar o mover documentos, actualiza este índice y conserva los enlaces relativos a archivos y subsecciones.
+
